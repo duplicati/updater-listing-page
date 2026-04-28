@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Download the latest Duplicati release for your platform"
+    />
+    <meta property="og:title" content="Duplicati Downloads" />
+    <meta property="og:type" content="website" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duplicati Downloads</title>
+    <link rel="icon" href="/duplicati-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --primary-light: #818cf8;
+        --bg: #0f172a;
+        --bg-card: #1e293b;
+        --bg-hover: #334155;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --radius: 12px;
+        --shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        --shadow-lg:
+          0 20px 25px -5px rgba(0, 0, 0, 0.4),
+          0 10px 10px -5px rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      /* Header */
+      .header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .logo-img {
+        width: 64px;
+        height: 64px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .logo-text {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--text), var(--primary-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+      }
+
+      .header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .version-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-top: 1rem;
+      }
+
+      .version-badge .channel {
+        text-transform: capitalize;
+        color: var(--primary-light);
+        font-weight: 600;
+      }
+
+      /* Tabs */
+      .tabs-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tab {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .tab:hover {
+        background: var(--bg-hover);
+        color: var(--text);
+      }
+
+      .tab.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      .tab i {
+        font-size: 1.1rem;
+      }
+
+      /* Filter */
+      .filter-container {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 0.5rem 1rem;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--primary);
+        color: var(--text);
+      }
+
+      .filter-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      .help-text {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .help-text a {
+        color: var(--primary-light);
+        text-decoration: none;
+      }
+
+      .help-text a:hover {
+        text-decoration: underline;
+      }
+
+      .help-text i {
+        margin-right: 0.375rem;
+      }
+
+      /* Download Cards Grid */
+      .downloads-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .download-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .download-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
+      }
+
+      .download-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+      }
+
+      .download-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .download-card.hidden {
+        display: none;
+      }
+
+      .card-header-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+      }
+
+      .file-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .file-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      .file-name-section {
+        min-width: 0;
+      }
+
+      .file-type {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary-light);
+        font-weight: 600;
+        margin-bottom: 0.125rem;
+      }
+
+      .file-arch {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .file-size {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .type-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+        white-space: nowrap;
+      }
+
+      .filename {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        opacity: 0.7;
+        margin-top: 0.5rem;
+        word-break: break-all;
+        font-family: "SF Mono", Monaco, monospace;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+        flex: 1;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: var(--bg-hover);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        background: var(--border);
+      }
+
+      /* Hashes */
+      .hashes {
+        display: none;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .hashes.visible {
+        display: block;
+      }
+
+      .hash-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        font-size: 0.75rem;
+        font-family: "SF Mono", Monaco, monospace;
+      }
+
+      .hash-label {
+        color: var(--text-muted);
+        min-width: 60px;
+        font-weight: 500;
+      }
+
+      .hash-value {
+        color: var(--text-muted);
+        opacity: 0.8;
+        word-break: break-all;
+        flex: 1;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+
+      .hash-value:hover {
+        color: var(--primary-light);
+      }
+
+      /* Footer */
+      .footer {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .footer-btn:hover {
+        background: var(--bg-hover);
+        border-color: var(--primary);
+        color: var(--text);
+        transform: translateY(-1px);
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-muted);
+        grid-column: 1 / -1;
+      }
+
+      .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      /* Toast notification */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--bg-card);
+        border: 1px solid var(--primary);
+        color: var(--text);
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .toast.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive */
+      @media (max-width: 640px) {
+        .logo-text {
+          font-size: 1.75rem;
+        }
+
+        .header h1 {
+          font-size: 1.25rem;
+        }
+
+        .downloads-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .tab {
+          padding: 0.625rem 1rem;
+          font-size: 0.875rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <img src="/duplicati-logo.png" alt="Duplicati" class="logo-img" />
+          <span class="logo-text">Duplicati</span>
+        </div>
+        <h1 id="title-el">Download Duplicati</h1>
+        <p>
+          Free backup software to store encrypted backups online. Choose your
+          platform and download the latest release.
+        </p>
+        <div class="version-badge">
+          <i class="fas fa-tag"></i>
+          <span id="version-display">Loading...</span>
+          <span class="channel" id="channel-display">stable</span>
+        </div>
+      </header>
+
+      <div class="help-text">
+        <i class="fas fa-question-circle"></i>
+        Not sure which type to choose?
+        <a
+          href="https://docs.duplicati.com/platform-specific-guides/choosing-duplicati-type"
+          target="_blank"
+          >Learn more about GUI, CLI, and Agent</a
+        >
+      </div>
+
+      <div class="tabs-container">
+        <div class="tab active" data-os="all">
+          <i class="fas fa-layer-group"></i> All
+        </div>
+        <div class="tab" data-os="windows">
+          <i class="fab fa-windows"></i> Windows
+        </div>
+        <div class="tab" data-os="osx"><i class="fab fa-apple"></i> macOS</div>
+        <div class="tab" data-os="linux">
+          <i class="fab fa-linux"></i> Linux
+        </div>
+      </div>
+
+      <div class="filter-container">
+        <button class="filter-btn active" data-type="all">All Types</button>
+        <button class="filter-btn" data-type="gui">
+          <i class="fas fa-desktop"></i> GUI
+        </button>
+        <button class="filter-btn" data-type="cli">
+          <i class="fas fa-terminal"></i> CLI
+        </button>
+        <button class="filter-btn" data-type="agent">
+          <i class="fas fa-robot"></i> Agent
+        </button>
+      </div>
+
+      <div class="filter-container">
+        <button class="filter-btn arch-btn active" data-arch="all">
+          All Architectures
+        </button>
+        <button class="filter-btn arch-btn" data-arch="x64">x64</button>
+        <button class="filter-btn arch-btn" data-arch="x86">x86</button>
+        <button class="filter-btn arch-btn" data-arch="arm64">ARM64</button>
+        <button class="filter-btn arch-btn" data-arch="arm7">ARMv7</button>
+      </div>
+
+      <div class="downloads-grid" id="downloads-container">
+        <!-- Cards will be injected here -->
+      </div>
+
+      <div class="empty-state" id="empty-state" style="display: none">
+        <i class="fas fa-search"></i>
+        <p>No downloads match your filters.</p>
+      </div>
+
+      <footer class="footer">
+        <a
+          id="docker-link"
+          href="https://hub.docker.com/r/duplicati/duplicati/tags"
+          target="_blank"
+          class="footer-btn"
+        >
+          <i class="fab fa-docker"></i> Docker Images
+        </a>
+        <a
+          href="https://github.com/duplicati/duplicati"
+          target="_blank"
+          class="footer-btn"
+        >
+          <i class="fab fa-github"></i> Source Code
+        </a>
+        <a href="https://duplicati.com" target="_blank" class="footer-btn">
+          <i class="fas fa-globe"></i> Website
+        </a>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script>
+      // Platform and type definitions
+      const PLATFORM_INFO = {
+        windows: { name: "Windows", icon: "fab fa-windows", color: "#4fc3f7" },
+        osx: { name: "macOS", icon: "fab fa-apple", color: "#bdbdbd" },
+        linux: { name: "Linux", icon: "fab fa-linux", color: "#ff8a65" },
+        win: { name: "Windows", icon: "fab fa-windows", color: "#4fc3f7" },
+      };
+
+      const ARCH_INFO = {
+        x64: "64-bit",
+        x86: "32-bit",
+        arm64: "ARM64",
+        arm7: "ARMv7",
+      };
+
+      const TYPE_INFO = {
+        gui: {
+          name: "GUI",
+          icon: "fas fa-desktop",
+          desc: "Desktop Application",
+          color: "#22c55e",
+          bg: "rgba(34, 197, 94, 0.15)",
+        },
+        cli: {
+          name: "CLI",
+          icon: "fas fa-terminal",
+          desc: "Command Line",
+          color: "#f59e0b",
+          bg: "rgba(245, 158, 11, 0.15)",
+        },
+        agent: {
+          name: "Agent",
+          icon: "fas fa-robot",
+          desc: "Service Agent",
+          color: "#6366f1",
+          bg: "rgba(99, 102, 241, 0.15)",
+        },
+      };
+
+      const EXT_INFO = {
+        msi: { name: "Installer", icon: "fab fa-windows" },
+        zip: { name: "Archive", icon: "fas fa-file-archive" },
+        deb: { name: "Debian Package", icon: "fab fa-linux" },
+        rpm: { name: "RPM Package", icon: "fab fa-redhat" },
+        dmg: { name: "Disk Image", icon: "fab fa-apple" },
+        pkg: { name: "Installer", icon: "fab fa-apple" },
+        appimage: { name: "AppImage", icon: "fas fa-rocket" },
+        spk: { name: "Synology Package", icon: "fas fa-server" },
+      };
+
+      const OS_ICON_COLORS = {
+        windows: { bg: "rgba(0, 120, 212, 0.2)", color: "#4fc3f7" },
+        osx: { bg: "rgba(125, 125, 125, 0.2)", color: "#bdbdbd" },
+        linux: { bg: "rgba(233, 84, 32, 0.2)", color: "#ff8a65" },
+      };
+
+      let currentOs = "all";
+      let currentType = "all";
+      let currentArch = "all";
+      let installersData = {};
+
+      function formatSizeUnits(bytes) {
+        if (bytes == null) return "Unknown";
+        if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + " GB";
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + " MB";
+        if (bytes >= 1024) return (bytes / 1024).toFixed(2) + " KB";
+        if (bytes > 1) return bytes + " bytes";
+        return "0 bytes";
+      }
+
+      function base64ToHex(base64) {
+        try {
+          const raw = atob(base64);
+          let hex = "";
+          for (let i = 0; i < raw.length; i++) {
+            const _hex = raw.charCodeAt(i).toString(16);
+            hex += _hex.length === 2 ? _hex : "0" + _hex;
+          }
+          return hex;
+        } catch (e) {
+          return base64;
+        }
+      }
+
+      function parseKey(key) {
+        // Format: os-arch-type.ext
+        const ext = key.split(".").pop();
+        const baseName = key.substring(0, key.lastIndexOf("."));
+        const parts = baseName.split("-");
+
+        let os = parts[0];
+        let arch = parts[1] || "x64";
+        let type = "cli";
+
+        // Extract type from remaining parts
+        if (parts.length >= 3) {
+          const typePart = parts[2];
+          if (
+            typePart === "gui" ||
+            typePart === "cli" ||
+            typePart === "agent"
+          ) {
+            type = typePart;
+          }
+        }
+
+        return { os, arch, type, ext };
+      }
+
+      function getPlatformIcon(os, ext) {
+        const normalized = os === "win" ? "windows" : os;
+        // For Linux packages, use distro-specific icons
+        if (normalized === "linux") {
+          if (ext === "deb") return "fab fa-ubuntu";
+          if (ext === "rpm") return "fab fa-redhat";
+          if (ext === "appimage") return "fas fa-rocket";
+          if (ext === "spk") return "fas fa-server";
+          // For zip and other archives on Linux, show Linux icon
+          return "fab fa-linux";
+        }
+        return PLATFORM_INFO[normalized]?.icon || "fas fa-desktop";
+      }
+
+      function getPlatformColors(os, ext) {
+        const normalized = os === "win" ? "windows" : os;
+        // For Linux packages, use distro-specific colors
+        if (normalized === "linux") {
+          if (ext === "deb") {
+            return { bg: "rgba(233, 84, 32, 0.2)", color: "#e95420" }; // Ubuntu orange
+          }
+          if (ext === "rpm") {
+            return { bg: "rgba(238, 0, 0, 0.2)", color: "#ee0000" }; // Red Hat red
+          }
+          if (ext === "appimage") {
+            return { bg: "rgba(66, 165, 245, 0.2)", color: "#42a5f5" }; // AppImage blue
+          }
+          if (ext === "spk") {
+            return { bg: "rgba(41, 182, 246, 0.2)", color: "#29b6f6" }; // Synology blue
+          }
+          // For zip and other archives on Linux, use Linux orange
+          return { bg: "rgba(233, 84, 32, 0.2)", color: "#ff8a65" };
+        }
+        return (
+          OS_ICON_COLORS[normalized] || {
+            bg: "rgba(99, 102, 241, 0.2)",
+            color: "#818cf8",
+          }
+        );
+      }
+
+      function getTypeIcon(type) {
+        return TYPE_INFO[type]?.icon || "fas fa-cube";
+      }
+
+      function createCard(key, data) {
+        const { os, arch, type, ext } = parseKey(key);
+        const normalizedOs = os === "win" ? "windows" : os;
+        const platform = PLATFORM_INFO[normalizedOs] || {
+          name: os,
+          icon: "fas fa-desktop",
+        };
+        const archName = ARCH_INFO[arch] || arch;
+        const typeInfo = TYPE_INFO[type] || { name: type, desc: "" };
+        const extInfo = EXT_INFO[ext] || { name: ext.toUpperCase() };
+        const colors = getPlatformColors(os);
+
+        const card = document.createElement("div");
+        card.className = "download-card";
+        card.dataset.os = normalizedOs;
+        card.dataset.type = type;
+        card.dataset.arch = arch;
+
+        const md5Hex = base64ToHex(data.md5);
+        const sha256Hex = base64ToHex(data.sha256);
+
+        card.innerHTML = `
+          <div class="card-header-row">
+            <div class="file-info">
+              <div class="file-icon" style="background: ${getPlatformColors(os, ext).bg}; color: ${getPlatformColors(os, ext).color};">
+                <i class="${getPlatformIcon(os, ext)}"></i>
+              </div>
+              <div class="file-name-section">
+                <div class="file-type">${platform.name} ${typeInfo.name}</div>
+                <div class="file-arch">${archName} • ${extInfo.name}</div>
+              </div>
+            </div>
+            <div class="file-size">${formatSizeUnits(data.size)}</div>
+            <div class="type-badge" style="background: ${typeInfo.bg}; color: ${typeInfo.color}; margin-left: 0.75rem;">
+              <i class="${typeInfo.icon}"></i>
+            </div>
+          </div>
+          <div class="filename">${data.filename}</div>
+          <div class="card-actions">
+            <a href="${data.url}" class="btn btn-primary" download>
+              <i class="fas fa-download"></i> Download
+            </a>
+            <button class="btn btn-secondary" onclick="toggleHashes(this)">
+              <i class="fas fa-hashtag"></i> Hashes
+            </button>
+          </div>
+          <div class="hashes">
+            <div class="hash-row">
+              <span class="hash-label">MD5:</span>
+              <span class="hash-value" onclick="copyToClipboard('${md5Hex}')" title="Click to copy">${md5Hex}</span>
+            </div>
+            <div class="hash-row">
+              <span class="hash-label">SHA256:</span>
+              <span class="hash-value" onclick="copyToClipboard('${sha256Hex}')" title="Click to copy">${sha256Hex}</span>
+            </div>
+          </div>
+        `;
+
+        return card;
+      }
+
+      function renderDownloads() {
+        const container = document.getElementById("downloads-container");
+        const emptyState = document.getElementById("empty-state");
+        container.innerHTML = "";
+
+        let visibleCount = 0;
+
+        for (const [key, data] of Object.entries(installersData)) {
+          const { os, type, arch } = parseKey(key);
+          const normalizedOs = os === "win" ? "windows" : os;
+
+          // Filter logic
+          const osMatch = currentOs === "all" || normalizedOs === currentOs;
+          const typeMatch = currentType === "all" || type === currentType;
+          const archMatch = currentArch === "all" || arch === currentArch;
+
+          if (osMatch && typeMatch && archMatch) {
+            const card = createCard(key, data);
+            container.appendChild(card);
+            visibleCount++;
+          }
+        }
+
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      function toggleHashes(btn) {
+        const card = btn.closest(".download-card");
+        const hashes = card.querySelector(".hashes");
+        hashes.classList.toggle("visible");
+        btn.innerHTML = hashes.classList.contains("visible")
+          ? '<i class="fas fa-chevron-up"></i> Hide'
+          : '<i class="fas fa-hashtag"></i> Hashes';
+      }
+
+      function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Hash copied to clipboard!");
+        });
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toast-message");
+        toastMessage.textContent = message;
+        toast.classList.add("visible");
+        setTimeout(() => {
+          toast.classList.remove("visible");
+        }, 2000);
+      }
+
+      // Tab handling
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          currentOs = tab.dataset.os;
+          renderDownloads();
+        });
+      });
+
+      // Type filter handling
+      document.querySelectorAll("[data-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll("[data-type]")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentType = btn.dataset.type;
+          renderDownloads();
+        });
+      });
+
+      // Arch filter handling
+      document.querySelectorAll("[data-arch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll("[data-arch]")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentArch = btn.dataset.arch;
+          renderDownloads();
+        });
+      });
+
+      // URL parsing functions
+      function getVersionFromUrl() {
+        const url = new URL(window.location.href);
+        const version = url.searchParams.get("version");
+        return version == null ? "latest" : version;
+      }
+
+      function getReleaseChannelFromUrl() {
+        const url = new URL(window.location.href);
+        let channel = url.searchParams.get("channel");
+        if (channel == null) {
+          const pathfragments = url.pathname.split("/");
+          channel = pathfragments.pop();
+          if (channel.endsWith(".html") || channel === "") {
+            channel = pathfragments.pop();
+          }
+        }
+        switch (channel) {
+          case "stable":
+          case "beta":
+          case "canary":
+          case "experimental":
+          case "debug":
+            return channel;
+          default:
+            return "stable";
+        }
+      }
+
+      function getContentUrl() {
+        const channel = getReleaseChannelFromUrl();
+        const version = getVersionFromUrl();
+        if (version === "latest") {
+          return `/${channel}/latest-v2.json`;
+        } else {
+          return `/${channel}/latest-v2-${version}.json`;
+        }
+      }
+
+      function setReleaseChannelFromUrl() {
+        const channel = getReleaseChannelFromUrl();
+        const version = getVersionFromUrl();
+
+        document.getElementById("channel-display").textContent = channel;
+
+        const title = document.getElementById("title-el");
+        if (version === "latest") {
+          title.innerHTML = `Download Duplicati <span style="color: var(--primary-light)">${channel}</span>`;
+          document.title = `Duplicati ${channel} downloads`;
+        } else {
+          title.innerHTML = `Download Duplicati <span style="color: var(--primary-light)">${version}</span>`;
+          document.title = `Duplicati ${version} downloads`;
+        }
+      }
+
+      function setDockerLinkVersion() {
+        const firstKey = Object.keys(installersData)[0];
+        if (!firstKey) return;
+        const installer = installersData[firstKey];
+        const filename = installer.filename || installer.url.split("/").pop();
+        const versionMatch = filename.match(/-(\d+\.\d+\.\d+\.\d+)_/);
+        if (versionMatch) {
+          const version = versionMatch[1];
+          document.getElementById("version-display").textContent =
+            `v${version}`;
+          document.getElementById("docker-link").href =
+            `https://hub.docker.com/r/duplicati/duplicati/tags?name=${version}`;
+        }
+      }
+
+      // Load data
+      async function loadData() {
+        try {
+          setReleaseChannelFromUrl();
+
+          // For local testing, use the sample file
+          let url = getContentUrl();
+          if (
+            window.location.protocol === "file:" ||
+            window.location.hostname === "localhost"
+          ) {
+            url = "./latest-v2.json";
+          }
+
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("Failed to load");
+
+          installersData = await response.json();
+          setDockerLinkVersion();
+          renderDownloads();
+        } catch (error) {
+          console.error("Error loading data:", error);
+          document.getElementById("downloads-container").innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-exclamation-circle"></i>
+              <p>Failed to load release data. Please try again later.</p>
+            </div>
+          `;
+        }
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>

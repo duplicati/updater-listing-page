@@ -1,0 +1,338 @@
+{
+  "win-x64-gui.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-x64-gui.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-x64-gui.zip",
+    "md5": "lbt8FhPBa5M1F75K5TJQTg==",
+    "sha256": "EfQcv1jUea8j3sT6OPM3v/Hr/dkMblJQYzmwfbYszd4=",
+    "size": 95170150
+  },
+  "win-x64-gui.msi": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-x64-gui.msi",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-x64-gui.msi",
+    "md5": "U8GgkWBM8slfa3zEXdoZ0Q==",
+    "sha256": "F/97bJEQqB3mRwzbZL8i3c6\u002BHKkDyQIqYOXe66T1QeI=",
+    "size": 96699392
+  },
+  "win-x86-gui.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-x86-gui.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-x86-gui.zip",
+    "md5": "UW/7mAMttW/fYckWhxINAg==",
+    "sha256": "u4L8Mrb8R9uZi6AHGEIrcgmP75Jh1V60GE0BdoVAzrA=",
+    "size": 90299605
+  },
+  "win-x86-gui.msi": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-x86-gui.msi",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-x86-gui.msi",
+    "md5": "ickEXcFSy3gPR/YwzP1ymQ==",
+    "sha256": "Y6MgtBoFFGl\u002BuArRLaCwo9tkTgrb/BEGoVSnZwpRJcE=",
+    "size": 92104192
+  },
+  "win-arm64-gui.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-arm64-gui.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-arm64-gui.zip",
+    "md5": "IRl7ipN5xmbnq\u002BtI07fZDw==",
+    "sha256": "jMGvWT8V31/SDpc88v94fjhPL1H79Fq06JX7MIsqy6k=",
+    "size": 91784804
+  },
+  "win-arm64-gui.msi": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-arm64-gui.msi",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-arm64-gui.msi",
+    "md5": "X/PElYLU8GtQywSO4XheVQ==",
+    "sha256": "kpMoabgpHm4ywMfsQDWBHnqfFyyCza3j/44RQsijdtg=",
+    "size": 93767680
+  },
+  "win-x64-agent.msi": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-x64-agent.msi",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-x64-agent.msi",
+    "md5": "tu7\u002B79yGJN40VPnR/Hhupg==",
+    "sha256": "o29Mt\u002BKbGuD1w4zhxWurapIwYOpkt6Yn4aDfEgSS\u002BDA=",
+    "size": 83560448
+  },
+  "win-arm64-agent.msi": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-arm64-agent.msi",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-arm64-agent.msi",
+    "md5": "akk1w5aNCT0W7/n71sezzA==",
+    "sha256": "CQQd9zvf/URHqA/rl3KYG3bVD35w52Tmdbrb/madx1Y=",
+    "size": 81325056
+  },
+  "win-x64-agent.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-x64-agent.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-x64-agent.zip",
+    "md5": "K/rC5rjqX7/cOkxri4zniQ==",
+    "sha256": "MdTSllOCaiWrCGQq98jDKqrQa0IqcJesj5EpdUjB0Zc=",
+    "size": 82205230
+  },
+  "win-arm64-agent.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-win-arm64-agent.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-win-arm64-agent.zip",
+    "md5": "esvS\u002B0tQ1WG/Rl0KvTShNg==",
+    "sha256": "HAiZZ7ue52fpP4WcHBiZRu2OAtR1RL1KnsAJk93\u002B\u002BT8=",
+    "size": 79519704
+  },
+  "linux-x64-gui.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.zip",
+    "md5": "4jJ4mbLlmY4U2WSPF5LHOw==",
+    "sha256": "0lMQmCJcgLyu3JQlt2rpydzZGkerUIGxb7kzxKM\u002BlB0=",
+    "size": 93029588
+  },
+  "linux-x64-gui.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.deb",
+    "md5": "x1tCEKsLBAtn4\u002B6LXVNzlA==",
+    "sha256": "HkQLkH6Ky0xd7e0bE9WBUpOorARKD1q6FXm4OBQ8qV4=",
+    "size": 89378554
+  },
+  "linux-x64-gui.rpm": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.rpm",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.rpm",
+    "md5": "ziWC4LmOTC1sKmXOLR32QQ==",
+    "sha256": "AKJ8OhiBH\u002B8kKGDsZ\u002B1brTQy9p/Go8kmnGIkY8Z33A0=",
+    "size": 68273874
+  },
+  "linux-x64-gui.appimage": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.appimage",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-gui.appimage",
+    "md5": "xSN7X\u002Bx53GY\u002BKCTealQUng==",
+    "sha256": "UyZCeAMc9nMTPIoz88AlHZ8dIQU31zZ9uUrbu1XpEpw=",
+    "size": 83053048
+  },
+  "linux-x64-cli.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.zip",
+    "md5": "jTPA4onp0tv7V14gY3oHFg==",
+    "sha256": "0V6hWdKdCDGX1NttexIAUw4t15npUtmBj/Awg0mfUIU=",
+    "size": 83682398
+  },
+  "linux-x64-cli.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.deb",
+    "md5": "nXKZ/lcr5AZHDvPeOeWTfA==",
+    "sha256": "UpurGkvhGaPSCvgvehROGfuxW62Gl0HkQOUWmcIHGxY=",
+    "size": 80304652
+  },
+  "linux-x64-cli.rpm": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.rpm",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.rpm",
+    "md5": "jqsgPXz38z3KrjRXafBWVg==",
+    "sha256": "q3APMNHCw6Ip\u002Bxag9ZQIql4/n/H7x3Mm3xGBlm7z5ZA=",
+    "size": 60961705
+  },
+  "linux-x64-cli.spk": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.spk",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-cli.spk",
+    "md5": "6q5lPzTkH1j\u002BWpUfcB7/eg==",
+    "sha256": "L3I/oVdRngRhA8kTG3nwwJ28v7Mm2JHEcNbSj7c15MA=",
+    "size": 80851456
+  },
+  "linux-x64-agent.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-agent.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-agent.zip",
+    "md5": "FOuwakNP8504B5M7qd6F0Q==",
+    "sha256": "O1t5N94ciInEH\u002BcOsPEE3s3d\u002B17oYUGuxU4\u002BZMJhAK4=",
+    "size": 82994156
+  },
+  "linux-x64-agent.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-agent.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-agent.deb",
+    "md5": "8NAq8/k0FzMvt7p/0zzQZA==",
+    "sha256": "y2rDGFnhtUSa66Xad/PucB29huW\u002BmzAs3DAR6DBxqdY=",
+    "size": 79640342
+  },
+  "linux-x64-agent.rpm": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-x64-agent.rpm",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-x64-agent.rpm",
+    "md5": "TzL7KqDp9W/7CNIgyOgmbw==",
+    "sha256": "MijWYHQUDCpwWeYARsATQPEI79h/gFjLfcP1UApC35g=",
+    "size": 60911139
+  },
+  "linux-arm7-gui.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-gui.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-gui.zip",
+    "md5": "t5UY3R2RCojZ7c7QREiQug==",
+    "sha256": "C\u002BdX3rvTUDxsdfkc9Sd/ORsJvH2QGQU\u002BCHdLIZzVbEo=",
+    "size": 88641503
+  },
+  "linux-arm7-gui.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-gui.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-gui.deb",
+    "md5": "9wKWqQ4anJd4aTZED50R4w==",
+    "sha256": "1wPU8V\u002BIqAG4cKxDm2cJUYlsRCqpTKZOKzf1WGy\u002BfiI=",
+    "size": 85253596
+  },
+  "linux-arm7-gui.appimage": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-gui.appimage",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-gui.appimage",
+    "md5": "q\u002BsecSmBpYrNnHqfYuUtwA==",
+    "sha256": "CM1IE68cBifaEpklka8X/EWhvy5DhXx9Hr6FdqBon2o=",
+    "size": 79187332
+  },
+  "linux-arm7-cli.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-cli.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-cli.zip",
+    "md5": "yQYWHG286C7NRgJ5GwLWcw==",
+    "sha256": "k73L6y7rSMVFFAcJ8ExMXloygx/8dI3u4ohAQpkSm10=",
+    "size": 80177367
+  },
+  "linux-arm7-cli.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-cli.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-cli.deb",
+    "md5": "9VPWlH7/Fu6XHB6Ckz6AvA==",
+    "sha256": "YLRIg8e/bRj\u002Bn8XFdKTeGcDlblj6SFn3CbYI2ViAX2Y=",
+    "size": 77016680
+  },
+  "linux-arm7-cli.spk": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-cli.spk",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-cli.spk",
+    "md5": "YbSNG\u002BZklCJ54svhbvT9MA==",
+    "sha256": "D8ubncZoVIqniLs1jL7nnviYs8gevTZi0xkvq2CTGT0=",
+    "size": 77522944
+  },
+  "linux-arm7-agent.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-agent.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-agent.zip",
+    "md5": "Z/kZLMsmXu03HTYvrUgV5A==",
+    "sha256": "BrfJsFB9SKPByGInOOeZTm0hbSlQaTNrtSwd9CiLHnw=",
+    "size": 79545116
+  },
+  "linux-arm7-agent.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-agent.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm7-agent.deb",
+    "md5": "Bu38fjJHiQTtnU2slDAMqg==",
+    "sha256": "QEzqijVAW6illtjInt/w3nrrG6GiYiOxSJcAEjGoVnI=",
+    "size": 76412598
+  },
+  "linux-arm64-gui.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.zip",
+    "md5": "sNByRuKJ/cQeQHiM4MOFIQ==",
+    "sha256": "qXhcteZCCfcUG4uB7IyziAjF/jezs\u002B72d\u002Bp\u002BvHe097c=",
+    "size": 89536740
+  },
+  "linux-arm64-gui.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.deb",
+    "md5": "ng5B7raYRE3dij59QYTtEQ==",
+    "sha256": "kWHF6/uwalImn/kI8jlnfu62FoO6iz1H5l2QSeB/f8E=",
+    "size": 86045496
+  },
+  "linux-arm64-gui.rpm": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.rpm",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.rpm",
+    "md5": "M3bUIT54FdXbwNtR\u002B8w76A==",
+    "sha256": "HUG3pp/N7Lah8qcklQ//XXDA1chr8ctY8C7eYOXjCY4=",
+    "size": 64920764
+  },
+  "linux-arm64-gui.appimage": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.appimage",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-gui.appimage",
+    "md5": "AC4YDRLiFMPVjh\u002Bbn/junA==",
+    "sha256": "yDNAC9JXxFJ/d944E1W19e6JOqnHWVQ8k\u002Bo9/RX0/bE=",
+    "size": 79641096
+  },
+  "linux-arm64-cli.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.zip",
+    "md5": "Z1QCWoHPv9vUSOFm4k6N/Q==",
+    "sha256": "lVR9xLusex8IXEgJxGRUnUhk2i7AWCGrKSi6s8iZrCg=",
+    "size": 80420937
+  },
+  "linux-arm64-cli.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.deb",
+    "md5": "b9BpPk6JwJKPXa1vktQmkA==",
+    "sha256": "\u002BJD8auUpNOYNhbaZkpbNlGbtCMbP86Am01UWFcKUFAY=",
+    "size": 77268678
+  },
+  "linux-arm64-cli.rpm": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.rpm",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.rpm",
+    "md5": "Rx/BDdhbWt1e2j\u002BlTfixAw==",
+    "sha256": "94gews9z0758l2lF\u002BrQcpbQe83l95eiXMyQcGWe2BbY=",
+    "size": 57921397
+  },
+  "linux-arm64-cli.spk": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.spk",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-cli.spk",
+    "md5": "Dz1UiNvYSTD8BEG/BNFZfA==",
+    "sha256": "f1GHeudff7O4AzmlksJ6TR44mO2332bAuNr36xc44Xo=",
+    "size": 77797888
+  },
+  "linux-arm64-agent.zip": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-agent.zip",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-agent.zip",
+    "md5": "yswoVBi1ZWnM0oN9por5CA==",
+    "sha256": "9qlhZGC1LK7Dnw9cqTUY\u002B5G6VqwK07AJkOggrVvp1/8=",
+    "size": 79742770
+  },
+  "linux-arm64-agent.deb": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-agent.deb",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-agent.deb",
+    "md5": "c5IOWHauBwjPaWdQHHbqqw==",
+    "sha256": "VA8Ce\u002B2/tcssLiFQi\u002BbrL49c04ik14U61xBieDoHv6I=",
+    "size": 76599898
+  },
+  "linux-arm64-agent.rpm": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-agent.rpm",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-linux-arm64-agent.rpm",
+    "md5": "A0kiP2QmwVw98ntx0J05vg==",
+    "sha256": "7y8YEofBGu3hpqH\u002BXy05G3YIrKR8\u002Bm3zp3P17XWYs1Y=",
+    "size": 57852308
+  },
+  "osx-x64-gui.dmg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-x64-gui.dmg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-x64-gui.dmg",
+    "md5": "Y9tqeOVQvgt5VVeeRK2vaw==",
+    "sha256": "4CGWUKKrPvwRWGTKB8fBf9Q1S4BLdWEpm/cpI0/a4H4=",
+    "size": 96239040
+  },
+  "osx-x64-gui.pkg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-x64-gui.pkg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-x64-gui.pkg",
+    "md5": "Mx7N7iMRfHvYLyUOBAliJA==",
+    "sha256": "D5eYuFeBlohMbS0yLM7ltDtTBC2saleIaym5FdKxmY8=",
+    "size": 97273510
+  },
+  "osx-x64-agent.pkg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-x64-agent.pkg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-x64-agent.pkg",
+    "md5": "BtQFzFRIz302ACP1FEgJAw==",
+    "sha256": "gKDYSjg4lnE38badCT9zTpfTrbxEksyP9KPDpDxf2ws=",
+    "size": 84178999
+  },
+  "osx-x64-cli.pkg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-x64-cli.pkg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-x64-cli.pkg",
+    "md5": "P8ypkXPt/pIMfWUxbOCbQg==",
+    "sha256": "3ZClVUSGFq5lIHx5ATFajuPzZ2EeQBWvVn1hEIwjCxA=",
+    "size": 85098993
+  },
+  "osx-arm64-gui.dmg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-gui.dmg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-gui.dmg",
+    "md5": "FnUeuNrrS4onisiYc6CF4w==",
+    "sha256": "bmjrkXt0akcgoCBGbZcdqPi2rlv9Nc3vZ1\u002BQOt4ncss=",
+    "size": 94050681
+  },
+  "osx-arm64-gui.pkg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-gui.pkg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-gui.pkg",
+    "md5": "nZyg9qsJn8WCv8zNJUNqIg==",
+    "sha256": "qLYh00NZTnbUg2P0t2msifpqdP4Ntw6L6oHuC5e/TP4=",
+    "size": 94415405
+  },
+  "osx-arm64-agent.pkg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-agent.pkg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-agent.pkg",
+    "md5": "cKXLPhVMSNPnIN6rxfpeVg==",
+    "sha256": "SX5xO39r5H1YybIRJA0LdKaHUNkYD/urBiLB4m2bKIY=",
+    "size": 81353965
+  },
+  "osx-arm64-cli.pkg": {
+    "url": "https://updates.duplicati.com/stable/duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-cli.pkg",
+    "filename": "duplicati-2.3.0.1_stable_2026-04-24-osx-arm64-cli.pkg",
+    "md5": "NBrNoOOZgQC5NCliUAh2/w==",
+    "sha256": "I0RdKiILMhn\u002BReYDiMBPv9wXXMHyW7yxJVZuUcxQ9i4=",
+    "size": 82240981
+  }
+}

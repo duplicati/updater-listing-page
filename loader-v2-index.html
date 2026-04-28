@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="A listing of the most recent Duplicati release"
+    />
+    <meta property="og:title" content="Duplicati release files" />
+    <meta property="og:type" content="website" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duplicati Release Files</title>
+    <style>
+      body {
+        background: #ffffff;
+      }
+      .container {
+        margin-top: 20px;
+      }
+
+      .table-nowrap .table td,
+      .table-nowrap .table th {
+        white-space: nowrap;
+      }
+
+      .table > :not(caption) > * > * {
+        padding: 0.75rem 1.25rem;
+        border-bottom-width: 1px;
+      }
+
+      table th {
+        font-weight: 600;
+        background-color: #eeecfd !important;
+      }
+    </style>
+    <link
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css"
+    />
+    <link
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-12 mb-3 mb-lg-5">
+          <div class="position-relative card table-nowrap table-card">
+            <div class="card-header align-items-center">
+              <h1 class="mb-0" id="title-el">
+                Latest files for Duplicati release
+              </h1>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table mb-0">
+                <thead class="small text-uppercase bg-body text-muted">
+                  <tr>
+                    <th>Filename</th>
+                    <th>File size</th>
+                    <th>MD5 sum</th>
+                    <th>SHA256 sum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- This is where the rows will be added -->
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer text-end">
+              <a
+                id="docker-link"
+                href="https://hub.docker.com/r/duplicati/duplicati/tags"
+                target="_blank"
+                class="btn btn-gray"
+                ><i class="fa fa-file" aria-hidden="true"></i> Docker images</a
+              >
+              <a
+                href="https://github.com/duplicati/duplicati"
+                target="_blank"
+                class="btn btn-gray"
+                ><i class="fa fa-code" aria-hidden="true"></i> Source code</a
+              >
+              <a
+                href="https://duplicati.com"
+                target="_blank"
+                class="btn btn-gray"
+                ><i class="fa fa-globe" aria-hidden="true"></i> Website</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="text/javascript">
+      function formatSizeUnits(bytes) {
+        if (bytes == null) return "? bytes";
+
+        if (bytes >= 1073741824)
+          return (bytes / 1073741824).toFixed(2) + " GiB";
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + " MiB";
+        if (bytes >= 1024) return (bytes / 1024).toFixed(2) + " KiB";
+        if (bytes > 1) return bytes + " bytes";
+        if (bytes == 1) return bytes + " byte";
+        if (bytes == 0) return "0 byte";
+
+        return "? bytes";
+      }
+
+      function base64ToHex(base64) {
+        var raw = atob(base64);
+        var hex = "";
+
+        for (var i = 0; i < raw.length; i++) {
+          var _hex = raw.charCodeAt(i).toString(16);
+          hex += _hex.length === 2 ? _hex : "0" + _hex;
+        }
+
+        return hex;
+      }
+
+      function injectInstallerEntries() {
+        const hostname = window.location.hostname;
+
+        for (var n in duplicati_installers) {
+          const installer = duplicati_installers[n];
+          if (installer.filename == null) {
+            installer.filename = installer.url.split("/").pop();
+          }
+          const row = document.createElement("tr");
+          const filename = document.createElement("td");
+          const filesize = document.createElement("td");
+          const md5sum = document.createElement("td");
+          const sha256sum = document.createElement("td");
+          const link = document.createElement("a");
+          const download = document.createElement("i");
+          const filenameText = document.createTextNode(
+            " " + installer.filename
+          );
+          const filesizeText = document.createTextNode(
+            formatSizeUnits(installer.size)
+          );
+          const md5sumText = document.createTextNode(
+            base64ToHex(installer.md5)
+          );
+          const sha256sumText = document.createTextNode(
+            base64ToHex(installer.sha256)
+          );
+          const downloadText = document.createTextNode("Download");
+          const downloadClass = document.createAttribute("class");
+          const downloadHref = document.createAttribute("href");
+          const downloadTextClass = document.createAttribute("class");
+          const downloadTextAriaHidden =
+            document.createAttribute("aria-hidden");
+          const downloadTextI = document.createElement("i");
+          downloadTextAriaHidden.value = "true";
+          downloadTextClass.value = "fa fa-download";
+          downloadHref.value = (installer.url ?? "").replace(
+            "https://updates.duplicati.com/",
+            `https://${hostname}/`
+          );
+          downloadClass.value = "fa fa-download";
+          download.setAttributeNode(downloadClass);
+          link.setAttributeNode(downloadHref);
+          link.appendChild(download);
+          link.appendChild(filenameText);
+          filename.appendChild(link);
+          filesize.appendChild(filesizeText);
+          md5sum.appendChild(md5sumText);
+          sha256sum.appendChild(sha256sumText);
+          row.appendChild(filename);
+          row.appendChild(filesize);
+          row.appendChild(md5sum);
+          row.appendChild(sha256sum);
+          document.querySelector("tbody").appendChild(row);
+        }
+      }
+
+      function getVersionFromUrl() {
+        const url = new URL(window.location.href);
+        const version = url.searchParams.get("version");
+        if (version == null) {
+          return "latest";
+        }
+
+        return version;
+      }
+
+      function getReleaseChannelFromUrl() {
+        const url = new URL(window.location.href);
+        let channel = url.searchParams.get("channel");
+        if (channel == null) {
+          const pathfragments = url.pathname.split("/");
+          channel = pathfragments.pop();
+          if (channel.endsWith(".html") || channel === "") {
+            channel = pathfragments.pop();
+          }
+        }
+
+        switch (channel) {
+          case "stable":
+          case "beta":
+          case "canary":
+          case "experimental":
+          case "debug":
+            return channel;
+          default:
+            return "unknown";
+        }
+      }
+
+      function getContentUrl() {
+        const channel = getReleaseChannelFromUrl();
+        const version = getVersionFromUrl();
+
+        if (channel == "unknown") {
+          return "./latest-v2.json";
+        }
+
+        if (version == "latest") {
+          return `/${channel}/latest-v2.json`;
+        } else {
+          return `/${channel}/latest-v2-${version}.json`;
+        }
+      }
+
+      function setReleaseChannelFromUrl() {
+        const channel = getReleaseChannelFromUrl();
+        const version = getVersionFromUrl();
+
+        const title = document.getElementById("title-el");
+        if (version == "latest") {
+          title.innerHTML = `Latest files for Duplicati ${channel} release`;
+          document.title = `Duplicati ${channel} release files`;
+        } else {
+          title.innerHTML = `Files for Duplicati ${version} - ${channel} release`;
+          document.title = `Duplicati ${version} - ${channel} release files`;
+        }
+      }
+
+      function setDockerLinkVersion() {
+        var dockerLink = document.getElementById("docker-link");
+        const installer =
+          duplicati_installers[Object.keys(duplicati_installers)[0]];
+
+        const filename = installer.url.split("/").pop();
+        const version = filename.split("-")[1].split("_")[0];
+
+        dockerLink.href = `https://hub.docker.com/r/duplicati/duplicati/tags?name=${version}`;
+      }
+
+      function doPageLoad() {
+        if (!window.isPageLoaded || !window.isDataLoaded) {
+          return;
+        }
+
+        try {
+          setReleaseChannelFromUrl();
+        } catch (e) {
+          console.error(e);
+        }
+
+        try {
+          setDockerLinkVersion();
+        } catch (e) {
+          console.error(e);
+        }
+
+        try {
+          injectInstallerEntries();
+        } catch (e) {
+          console.error(e);
+          alert("Failed to load release data");
+        }
+      }
+
+      window.isPageLoaded = false;
+      window.isDataLoaded = false;
+
+      var url = getContentUrl();
+
+      fetch(url)
+        .then((response) => {
+          if (!response.ok) {
+            alert("Loading versions failed");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          window.isDataLoaded = true;
+          duplicati_installers = data;
+          doPageLoad();
+        })
+        .catch((error) => {
+          console.error("Error fetching JSON:", error);
+        });
+
+      window.onload = function () {
+        window.isPageLoaded = true;
+        doPageLoad();
+      };
+    </script>
+  </body>
+</html>
