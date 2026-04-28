@@ -26,15 +26,29 @@
         --primary: #6366f1;
         --primary-dark: #4f46e5;
         --primary-light: #818cf8;
+        --bg: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-hover: #f1f5f9;
+        --text: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --radius: 12px;
+        --shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      [data-theme="dark"] {
         --bg: #0f172a;
         --bg-card: #1e293b;
         --bg-hover: #334155;
         --text: #f1f5f9;
         --text-muted: #94a3b8;
         --border: #334155;
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --radius: 12px;
         --shadow:
           0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
         --shadow-lg:
@@ -58,6 +72,7 @@
         color: var(--text);
         min-height: 100vh;
         line-height: 1.6;
+        transition: background-color 0.3s ease, color 0.3s ease;
       }
 
       .container {
@@ -71,6 +86,43 @@
         text-align: center;
         margin-bottom: 3rem;
         padding: 2rem 0;
+        position: relative;
+      }
+
+      /* Theme Toggle */
+      .theme-toggle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--bg-hover);
+        color: var(--text);
+        border-color: var(--primary);
+      }
+
+      .theme-toggle i {
+        font-size: 1rem;
+      }
+
+      @media (max-width: 640px) {
+        .theme-toggle {
+          position: static;
+          margin-top: 1rem;
+          justify-content: center;
+        }
       }
 
       .logo {
@@ -121,6 +173,7 @@
         font-size: 0.875rem;
         color: var(--text-muted);
         margin-top: 1rem;
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
       }
 
       .version-badge .channel {
@@ -150,7 +203,7 @@
         font-size: 0.95rem;
         font-weight: 500;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: all 0.2s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
       }
 
       .tab:hover {
@@ -185,7 +238,7 @@
         color: var(--text-muted);
         font-size: 0.875rem;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: all 0.2s ease, border-color 0.3s ease, color 0.3s ease;
       }
 
       .filter-btn:hover {
@@ -232,7 +285,7 @@
         border: 1px solid var(--border);
         border-radius: var(--radius);
         padding: 1.25rem;
-        transition: all 0.2s ease;
+        transition: all 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
         position: relative;
         overflow: hidden;
       }
@@ -391,6 +444,7 @@
       .btn-secondary {
         background: var(--bg-hover);
         color: var(--text);
+        transition: all 0.2s ease, background-color 0.3s ease, color 0.3s ease;
       }
 
       .btn-secondary:hover {
@@ -403,6 +457,7 @@
         margin-top: 1rem;
         padding-top: 1rem;
         border-top: 1px solid var(--border);
+        transition: border-color 0.3s ease;
       }
 
       .hashes.visible {
@@ -446,6 +501,7 @@
         margin-top: 3rem;
         padding-top: 2rem;
         border-top: 1px solid var(--border);
+        transition: border-color 0.3s ease;
       }
 
       .footer-btn {
@@ -459,7 +515,7 @@
         color: var(--text-muted);
         font-size: 0.9rem;
         text-decoration: none;
-        transition: all 0.2s ease;
+        transition: all 0.2s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
       }
 
       .footer-btn:hover {
@@ -546,6 +602,10 @@
           <span id="version-display">Loading...</span>
           <span class="channel" id="channel-display">stable</span>
         </div>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+          <i class="fas fa-moon" id="theme-icon"></i>
+          <span id="theme-text">Dark</span>
+        </button>
       </header>
 
       <div class="help-text">
@@ -1035,6 +1095,58 @@
           `;
         }
       }
+
+      // Theme handling
+      function getSystemTheme() {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      }
+
+      function getStoredTheme() {
+        return localStorage.getItem('theme');
+      }
+
+      function setTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.getElementById('theme-icon').className = 'fas fa-sun';
+          document.getElementById('theme-text').textContent = 'Light';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          document.getElementById('theme-icon').className = 'fas fa-moon';
+          document.getElementById('theme-text').textContent = 'Dark';
+        }
+        localStorage.setItem('theme', theme);
+      }
+
+      function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(newTheme);
+      }
+
+      function initTheme() {
+        const storedTheme = getStoredTheme();
+        if (storedTheme) {
+          setTheme(storedTheme);
+        } else {
+          setTheme(getSystemTheme());
+        }
+
+        // Listen for system theme changes
+        if (window.matchMedia) {
+          window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!getStoredTheme()) {
+              setTheme(e.matches ? 'dark' : 'light');
+            }
+          });
+        }
+      }
+
+      // Initialize theme before loading data
+      initTheme();
 
       loadData();
     </script>
