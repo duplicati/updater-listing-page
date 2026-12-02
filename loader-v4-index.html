@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Download the latest Duplicati release for your platform"
+    />
+    <meta property="og:title" content="Duplicati Downloads" />
+    <meta property="og:type" content="website" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duplicati Downloads</title>
+    <link rel="icon" href="/duplicati-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --primary-light: #818cf8;
+        --primary-text: #4f46e5;
+        --primary-soft: rgba(99, 102, 241, 0.1);
+        --bg: #edf1f6;
+        --bg-card: #ffffff;
+        --bg-hover: #e6ebf2;
+        --text: #334155;
+        --text-muted: #64748b;
+        --border: #c5cedb;
+        --gui: #15803d;
+        --gui-bg: rgba(34, 197, 94, 0.14);
+        --cli: #b45309;
+        --cli-bg: rgba(245, 158, 11, 0.16);
+        --agent: #4f46e5;
+        --agent-bg: rgba(99, 102, 241, 0.14);
+        --enterprise: #92400e;
+        --enterprise-bg: rgba(245, 158, 11, 0.14);
+        --enterprise-border: rgba(217, 119, 6, 0.4);
+        --radius: 12px;
+        --shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      [data-theme="dark"] {
+        --primary-text: #a5b4fc;
+        --primary-soft: rgba(129, 140, 248, 0.14);
+        --bg: #0f172a;
+        --bg-card: #1e293b;
+        --bg-hover: #334155;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --gui: #4ade80;
+        --cli: #fbbf24;
+        --agent: #a5b4fc;
+        --enterprise: #fcd34d;
+        --enterprise-bg: rgba(245, 158, 11, 0.12);
+        --enterprise-border: rgba(245, 158, 11, 0.4);
+        --shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        --shadow-lg:
+          0 20px 25px -5px rgba(0, 0, 0, 0.4),
+          0 10px 10px -5px rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.6;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      /* Header */
+      .header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        padding: 2rem 0 0;
+        position: relative;
+      }
+
+      .theme-toggle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--bg-hover);
+        color: var(--text);
+        border-color: var(--primary);
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .logo-img {
+        width: 64px;
+        height: 64px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .logo-text {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .header h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .header h1 span {
+        color: var(--primary-text);
+        text-transform: capitalize;
+      }
+
+      .header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .version-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-top: 1rem;
+      }
+
+      .version-badge .channel {
+        text-transform: capitalize;
+        color: var(--primary-text);
+        font-weight: 600;
+      }
+
+      /* Sections */
+      .section {
+        margin-bottom: 3rem;
+      }
+
+      .section-head {
+        margin-bottom: 1.25rem;
+      }
+
+      .section-head h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .section-head h2 i {
+        color: var(--primary-text);
+        font-size: 1rem;
+      }
+
+      .section-head p {
+        color: var(--text-muted);
+        font-size: 0.925rem;
+        margin-top: 0.25rem;
+        max-width: 760px;
+      }
+
+      .section-head a,
+      .inline-link {
+        color: var(--primary-text);
+        text-decoration: none;
+      }
+
+      .section-head a:hover,
+      .inline-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Filter rows */
+      .filter-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        width: 7.5rem;
+        flex-shrink: 0;
+      }
+
+      .filter-options {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.25rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .tab:hover {
+        background: var(--bg-hover);
+        color: var(--text);
+      }
+
+      .tab.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      .filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.9rem;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--primary);
+        color: var(--text);
+      }
+
+      .filter-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      /* Package type explainer */
+      .type-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .type-option {
+        text-align: left;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem 1.1rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .type-option:hover {
+        border-color: var(--primary);
+      }
+
+      .type-option.active {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+        box-shadow: 0 0 0 1px var(--primary);
+      }
+
+      .type-option-head {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      .type-option-name {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .type-option-kind {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .type-option-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .type-option-desc strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .type-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+      }
+
+      .type-badge.gui {
+        background: var(--gui-bg);
+        color: var(--gui);
+      }
+      .type-badge.cli {
+        background: var(--cli-bg);
+        color: var(--cli);
+      }
+      .type-badge.agent {
+        background: var(--agent-bg);
+        color: var(--agent);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.2rem 0.55rem;
+        border-radius: 100px;
+        background: var(--gui-bg);
+        color: var(--gui);
+        white-space: nowrap;
+      }
+
+      .enterprise-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.45rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.4;
+        padding: 0.4rem 0.6rem;
+        border-radius: 8px;
+        background: var(--enterprise-bg);
+        border: 1px solid var(--enterprise-border);
+        color: var(--enterprise);
+      }
+
+      .enterprise-note i {
+        margin-top: 0.15rem;
+        font-size: 0.7rem;
+      }
+
+      .type-foot {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: -0.25rem 0 1rem 8.25rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .nas-note {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.85rem 1rem;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+
+      .nas-note i {
+        color: var(--primary-text);
+        margin-top: 0.25rem;
+      }
+
+      /* Download cards */
+      .downloads-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1rem;
+      }
+
+      .common-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+
+      @media (max-width: 1080px) {
+        .common-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .common-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .group-head {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 2rem 0 0.85rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .group-head:first-child {
+        margin-top: 0.5rem;
+      }
+
+      .group-head .count {
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+
+      .download-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .download-card:hover {
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+      }
+
+      .download-card.yours {
+        position: relative;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 1px var(--primary);
+      }
+
+      .card-header-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .file-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .file-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      .file-name-section {
+        min-width: 0;
+      }
+
+      .file-type {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary-text);
+        font-weight: 600;
+      }
+
+      .common-grid .file-type {
+        font-size: 1.05rem;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--text);
+      }
+
+      .file-arch {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .type-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.25rem;
+      }
+
+      .file-size {
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .card-hint {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+      }
+
+      .yours-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        position: absolute;
+        top: 0;
+        left: 1rem;
+        transform: translateY(-50%);
+        font-size: 0.7rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: white;
+        background: var(--primary);
+        padding: 0.15rem 0.6rem;
+        border-radius: 100px;
+        white-space: nowrap;
+      }
+
+      .filename {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        word-break: break-all;
+        font-family: "SF Mono", Monaco, monospace;
+      }
+
+      .download-card .enterprise-note {
+        margin-top: 0.75rem;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: auto;
+        padding-top: 1rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+        flex: 1;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-secondary {
+        background: var(--bg-hover);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        background: var(--border);
+      }
+
+      [data-theme="dark"] .btn-secondary:hover {
+        background: #475569;
+      }
+
+      .common-grid .btn-secondary {
+        flex: 0 0 auto;
+      }
+
+      /* Hashes */
+      .hashes {
+        display: none;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .hashes.visible {
+        display: block;
+      }
+
+      .hash-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        font-size: 0.75rem;
+        font-family: "SF Mono", Monaco, monospace;
+      }
+
+      .hash-label {
+        color: var(--text-muted);
+        min-width: 60px;
+        font-weight: 500;
+      }
+
+      .hash-value {
+        color: var(--text-muted);
+        word-break: break-all;
+        flex: 1;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+
+      .hash-value:hover {
+        color: var(--primary-text);
+      }
+
+      /* Other versions */
+      .channels-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+
+      .channel-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.25rem;
+        color: var(--text);
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .channel-card:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .channel-card-head {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+
+      .channel-card-head i:first-child {
+        color: var(--primary-text);
+        width: 1.1rem;
+        text-align: center;
+      }
+
+      .channel-card-head .go {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .channel-card-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .channel-card-version {
+        font-size: 0.8rem;
+        font-family: "SF Mono", Monaco, monospace;
+        color: var(--text-muted);
+        margin-top: auto;
+        padding-top: 0.35rem;
+        min-height: 1.6rem;
+      }
+
+      .channel-card-version strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Footer */
+      .footer {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .footer-btn:hover {
+        background: var(--bg-hover);
+        border-color: var(--primary);
+        color: var(--text);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: var(--text-muted);
+      }
+
+      .empty-state i {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--bg-card);
+        border: 1px solid var(--primary);
+        color: var(--text);
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        pointer-events: none;
+      }
+
+      .toast.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 860px) {
+        .type-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .theme-toggle {
+          position: static;
+          margin: 1rem auto 0;
+        }
+
+        .logo-text {
+          font-size: 1.75rem;
+        }
+
+        .header h1 {
+          font-size: 1.25rem;
+        }
+
+        .downloads-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .filter-label {
+          width: 100%;
+        }
+
+        .type-foot {
+          margin-left: 0;
+        }
+
+        .tab {
+          padding: 0.5rem 0.9rem;
+          font-size: 0.875rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <img src="/duplicati-logo.png" alt="Duplicati" class="logo-img" />
+          <span class="logo-text">Duplicati</span>
+        </div>
+        <h1 id="title-el">Download Duplicati</h1>
+        <p>
+          Free backup software to store encrypted backups online. Choose your
+          platform and download the latest release.
+        </p>
+        <div class="version-badge">
+          <i class="fas fa-tag"></i>
+          <span id="version-display">Loading...</span>
+          <span class="channel" id="channel-display">stable</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <i class="fas fa-moon" id="theme-icon"></i>
+          <span id="theme-text">Dark</span>
+        </button>
+      </header>
+
+      <!-- Most common -->
+      <section class="section" id="common-section" hidden>
+        <div class="section-head">
+          <h2><i class="fas fa-star"></i> Most common</h2>
+          <p>
+            The desktop app (GUI) for the systems most people use. If one of
+            these matches your computer, this is the download you want.
+          </p>
+        </div>
+        <div class="common-grid" id="common-container"></div>
+      </section>
+
+      <!-- All downloads -->
+      <section class="section">
+        <div class="section-head">
+          <h2><i class="fas fa-download"></i> All downloads</h2>
+          <p>
+            Every package in this release. Narrow the list by platform, package
+            type and architecture.
+          </p>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">Platform</span>
+          <div class="filter-options" id="os-tabs">
+            <button class="tab active" type="button" data-os="all">
+              <i class="fas fa-layer-group"></i> All
+            </button>
+            <button class="tab" type="button" data-os="windows">
+              <i class="fab fa-windows"></i> Windows
+            </button>
+            <button class="tab" type="button" data-os="osx">
+              <i class="fab fa-apple"></i> macOS
+            </button>
+            <button class="tab" type="button" data-os="linux">
+              <i class="fab fa-linux"></i> Linux
+            </button>
+            <button class="tab" type="button" data-os="synology">
+              <i class="fas fa-server"></i> Synology
+            </button>
+            <button class="tab" type="button" data-os="qnap">
+              <i class="fas fa-hard-drive"></i> QNAP
+            </button>
+          </div>
+        </div>
+
+        <div id="type-filter">
+          <div class="filter-row" style="align-items: flex-start">
+            <span class="filter-label" style="padding-top: 1.1rem"
+              >Package type</span
+            >
+            <div class="type-grid">
+              <button class="type-option" type="button" data-type="gui">
+                <span class="type-option-head">
+                  <span class="type-badge gui"
+                    ><i class="fas fa-desktop"></i
+                  ></span>
+                  <span>
+                    <span class="type-option-name">GUI</span>
+                    <span class="type-option-kind">· Desktop app</span>
+                  </span>
+                  <span class="pill">Recommended for most users</span>
+                </span>
+                <span class="type-option-desc">
+                  The full package. Adds a tray icon that opens the Duplicati
+                  web interface, and also includes the server and every command
+                  line tool.
+                  <strong
+                    >Choose this for a desktop or laptop you sit in front
+                    of.</strong
+                  >
+                </span>
+              </button>
+
+              <button class="type-option" type="button" data-type="cli">
+                <span class="type-option-head">
+                  <span class="type-badge cli"
+                    ><i class="fas fa-terminal"></i
+                  ></span>
+                  <span>
+                    <span class="type-option-name">CLI</span>
+                    <span class="type-option-kind">· Headless / command line</span>
+                  </span>
+                </span>
+                <span class="type-option-desc">
+                  Everything in the GUI package except the tray icon, so it
+                  needs no desktop environment. Run the server as a service and
+                  reach the web interface from a browser, or script backups
+                  with the command line tools.
+                  <strong>Choose this for servers and headless machines.</strong>
+                </span>
+              </button>
+
+              <button class="type-option" type="button" data-type="agent">
+                <span class="type-option-head">
+                  <span class="type-badge agent"
+                    ><i class="fas fa-robot"></i
+                  ></span>
+                  <span>
+                    <span class="type-option-name">Agent</span>
+                    <span class="type-option-kind">· Remotely managed</span>
+                  </span>
+                </span>
+                <span class="type-option-desc">
+                  A background service with no local interface. It connects to
+                  the Duplicati Console, where backups are configured and
+                  monitored centrally.
+                  <strong>Choose this for fleets of managed machines.</strong>
+                </span>
+                <span class="enterprise-note">
+                  <i class="fas fa-crown"></i>
+                  Requires a Duplicati Console Enterprise subscription
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="type-foot">
+            <button class="filter-btn active" type="button" data-type="all">
+              Show all types
+            </button>
+            <span>
+              Still unsure?
+              <a
+                class="inline-link"
+                href="https://docs.duplicati.com/platform-specific-guides/choosing-duplicati-type"
+                target="_blank"
+                rel="noopener"
+                >Read the guide to choosing a package type</a
+              >
+            </span>
+          </div>
+        </div>
+
+        <div class="nas-note" id="nas-note" hidden>
+          <i class="fas fa-circle-info"></i>
+          <span id="nas-note-text"></span>
+        </div>
+
+        <div class="filter-row" id="arch-row">
+          <span class="filter-label">Architecture</span>
+          <div class="filter-options">
+            <button class="filter-btn active" type="button" data-arch="all">
+              All
+            </button>
+            <button class="filter-btn" type="button" data-arch="x64">
+              x64
+            </button>
+            <button class="filter-btn" type="button" data-arch="x86">
+              x86
+            </button>
+            <button class="filter-btn" type="button" data-arch="arm64">
+              ARM64
+            </button>
+            <button class="filter-btn" type="button" data-arch="arm7">
+              ARMv7
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-row" id="format-row" hidden>
+          <span class="filter-label">Linux format</span>
+          <div class="filter-options">
+            <button class="filter-btn active" type="button" data-format="all">
+              All
+            </button>
+            <button class="filter-btn" type="button" data-format="deb">
+              <i class="fab fa-ubuntu"></i> DEB
+            </button>
+            <button class="filter-btn" type="button" data-format="rpm">
+              <i class="fab fa-redhat"></i> RPM
+            </button>
+            <button class="filter-btn" type="button" data-format="appimage">
+              <i class="fas fa-rocket"></i> AppImage
+            </button>
+            <button class="filter-btn" type="button" data-format="zip">
+              <i class="fas fa-file-zipper"></i> ZIP
+            </button>
+          </div>
+        </div>
+
+        <div id="downloads-container"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <i class="fas fa-search"></i>
+          <p>No downloads match your filters.</p>
+        </div>
+      </section>
+
+      <!-- Other versions -->
+      <section class="section" id="channels-section">
+        <div class="section-head">
+          <h2><i class="fas fa-code-branch"></i> Other versions</h2>
+          <p id="channels-intro"></p>
+        </div>
+        <div class="channels-grid" id="channels-container"></div>
+      </section>
+
+      <footer class="footer">
+        <a
+          id="docker-link"
+          href="https://hub.docker.com/r/duplicati/duplicati/tags"
+          target="_blank"
+          rel="noopener"
+          class="footer-btn"
+        >
+          <i class="fab fa-docker"></i> Docker Images
+        </a>
+        <a
+          href="https://github.com/duplicati/duplicati"
+          target="_blank"
+          rel="noopener"
+          class="footer-btn"
+        >
+          <i class="fab fa-github"></i> Source Code
+        </a>
+        <a
+          href="https://duplicati.com"
+          target="_blank"
+          rel="noopener"
+          class="footer-btn"
+        >
+          <i class="fas fa-globe"></i> Website
+        </a>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script>
+      const UPDATES_ORIGIN = "https://updates.duplicati.com";
+      const ENTERPRISE_TEXT =
+        "Requires a Duplicati Console Enterprise subscription";
+
+      // Platforms, in display order. Synology and QNAP packages are published
+      // with a "linux-" key prefix but are shown as their own platforms.
+      const PLATFORMS = {
+        windows: {
+          name: "Windows",
+          icon: "fab fa-windows",
+          bg: "rgba(0, 120, 212, 0.16)",
+          color: "#0284c7",
+        },
+        osx: {
+          name: "macOS",
+          icon: "fab fa-apple",
+          bg: "rgba(125, 125, 125, 0.2)",
+          color: "#8b8b8b",
+        },
+        linux: {
+          name: "Linux",
+          icon: "fab fa-linux",
+          bg: "rgba(233, 84, 32, 0.16)",
+          color: "#ea580c",
+        },
+        synology: {
+          name: "Synology",
+          icon: "fas fa-server",
+          bg: "rgba(41, 182, 246, 0.16)",
+          color: "#0891b2",
+        },
+        qnap: {
+          name: "QNAP",
+          icon: "fas fa-hard-drive",
+          bg: "rgba(20, 184, 166, 0.16)",
+          color: "#0d9488",
+        },
+      };
+
+      const NAS_EXT = { spk: "synology", qpkg: "qnap" };
+
+      const NAS_NOTES = {
+        synology:
+          "Synology packages (.spk) are installed through the DSM Package Center. They are built from the CLI package: Duplicati runs as a service on the NAS and you manage it from the web interface in your browser.",
+        qnap: "QNAP packages (.qpkg) are installed through the QTS App Center. They are built from the CLI package: Duplicati runs as a service on the NAS and you manage it from the web interface in your browser.",
+      };
+
+      const ARCH_INFO = {
+        x64: "x64 (64-bit)",
+        x86: "x86 (32-bit)",
+        arm64: "ARM64",
+        arm7: "ARMv7",
+      };
+
+      const MAC_ARCH_INFO = {
+        x64: "Intel (x64)",
+        arm64: "Apple Silicon (ARM64)",
+      };
+
+      const TYPE_INFO = {
+        gui: { name: "GUI", icon: "fas fa-desktop", desc: "Desktop app" },
+        cli: { name: "CLI", icon: "fas fa-terminal", desc: "Headless" },
+        agent: { name: "Agent", icon: "fas fa-robot", desc: "Remotely managed" },
+      };
+
+      const EXT_INFO = {
+        msi: { name: "MSI installer" },
+        zip: { name: "ZIP archive" },
+        deb: {
+          name: "DEB package",
+          icon: "fab fa-ubuntu",
+          bg: "rgba(233, 84, 32, 0.16)",
+          color: "#e95420",
+        },
+        rpm: {
+          name: "RPM package",
+          icon: "fab fa-redhat",
+          bg: "rgba(238, 0, 0, 0.14)",
+          color: "#dc2626",
+        },
+        appimage: {
+          name: "AppImage",
+          icon: "fas fa-rocket",
+          bg: "rgba(66, 165, 245, 0.18)",
+          color: "#2563eb",
+        },
+        dmg: { name: "DMG disk image" },
+        pkg: { name: "PKG installer" },
+        spk: { name: "SPK package" },
+        qpkg: { name: "QPKG package" },
+      };
+
+      // The packages singled out in "Most common"
+      const MOST_COMMON = [
+        {
+          key: "win-x64-gui.msi",
+          title: "Windows",
+          hint: "For most Windows 10 and 11 PCs.",
+          detect: "windows",
+        },
+        {
+          key: "osx-arm64-gui.dmg",
+          title: "macOS",
+          hint: "For Macs with Apple Silicon (M1 and later).",
+          detect: "osx",
+        },
+        {
+          key: "linux-x64-gui.deb",
+          title: "Linux (DEB)",
+          hint: "For Debian, Ubuntu, Linux Mint and relatives.",
+          detect: "linux",
+        },
+        {
+          key: "linux-x64-gui.rpm",
+          title: "Linux (RPM)",
+          hint: "For Fedora, RHEL, openSUSE and relatives.",
+          detect: "linux",
+        },
+      ];
+
+      const CHANNELS = {
+        stable: {
+          icon: "fas fa-shield-halved",
+          desc: "Thoroughly tested releases. The right choice for most users and for production backups.",
+        },
+        beta: {
+          icon: "fas fa-vial",
+          desc: "A preview of the next stable release. Feature complete, still collecting feedback.",
+        },
+        experimental: {
+          icon: "fas fa-flask",
+          desc: "Release candidates with new features that are believed to work but need wider testing.",
+        },
+        canary: {
+          icon: "fas fa-dove",
+          desc: "The newest builds with the latest changes. Updated often and may contain bugs.",
+        },
+      };
+
+      let currentOs = "all";
+      let currentType = "all";
+      let currentArch = "all";
+      let currentFormat = "all";
+      let installersData = {};
+      let packages = [];
+
+      function esc(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      function formatSizeUnits(bytes) {
+        if (bytes == null) return "Unknown";
+        if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + " GB";
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + " MB";
+        if (bytes >= 1024) return (bytes / 1024).toFixed(2) + " KB";
+        if (bytes > 1) return bytes + " bytes";
+        return "0 bytes";
+      }
+
+      function base64ToHex(base64) {
+        try {
+          const raw = atob(base64);
+          let hex = "";
+          for (let i = 0; i < raw.length; i++) {
+            hex += raw.charCodeAt(i).toString(16).padStart(2, "0");
+          }
+          return hex;
+        } catch (e) {
+          return base64;
+        }
+      }
+
+      function parseKey(key) {
+        // Format: os-arch-type.ext
+        const dot = key.lastIndexOf(".");
+        const ext = key.substring(dot + 1).toLowerCase();
+        const parts = key.substring(0, dot).split("-");
+
+        const rawOs = parts[0] === "win" ? "windows" : parts[0];
+        const arch = parts[1] || "x64";
+        const type = ["gui", "cli", "agent"].includes(parts[2])
+          ? parts[2]
+          : "cli";
+
+        // NAS packages get their own platform
+        const os = NAS_EXT[ext] || rawOs;
+
+        return { os, arch, type, ext };
+      }
+
+      function parseFilename(filename) {
+        const m = String(filename || "").match(
+          /-(\d+(?:\.\d+){2,3})_([a-z]+)_(\d{4}-\d{2}-\d{2})/i,
+        );
+        return m ? { version: m[1], channel: m[2], date: m[3] } : null;
+      }
+
+      function isNas(os) {
+        return os === "synology" || os === "qnap";
+      }
+
+      function archLabel(os, arch) {
+        if (os === "osx" && MAC_ARCH_INFO[arch]) return MAC_ARCH_INFO[arch];
+        return ARCH_INFO[arch] || arch;
+      }
+
+      function iconFor(pkg) {
+        const platform = PLATFORMS[pkg.os] || {
+          icon: "fas fa-cube",
+          bg: "rgba(99, 102, 241, 0.16)",
+          color: "#6366f1",
+        };
+        const ext = pkg.os === "linux" ? EXT_INFO[pkg.ext] : null;
+        return {
+          icon: ext?.icon || platform.icon,
+          bg: ext?.bg || platform.bg,
+          color: ext?.color || platform.color,
+        };
+      }
+
+      function detectOs() {
+        const ua = navigator.userAgent || "";
+        if (/Android|iPhone|iPad|CrOS/i.test(ua)) return null;
+        if (/Windows/i.test(ua)) return "windows";
+        if (/Macintosh|Mac OS X/i.test(ua)) return "osx";
+        if (/Linux/i.test(ua)) return "linux";
+        return null;
+      }
+
+      function createCard(pkg, featured) {
+        const platform = PLATFORMS[pkg.os] || { name: pkg.os };
+        const typeInfo = TYPE_INFO[pkg.type] || { name: pkg.type, icon: "" };
+        const extName = EXT_INFO[pkg.ext]?.name || pkg.ext.toUpperCase();
+        const icon = iconFor(pkg);
+        const data = pkg.data;
+        const md5Hex = base64ToHex(data.md5);
+        const sha256Hex = base64ToHex(data.sha256);
+
+        const title = featured
+          ? featured.title
+          : isNas(pkg.os)
+            ? platform.name
+            : `${platform.name} ${typeInfo.name}`;
+
+        const card = document.createElement("div");
+        card.className = "download-card";
+
+        const yours = featured && featured.detect === detectOs();
+        if (yours) card.classList.add("yours");
+
+        card.innerHTML = `
+          ${yours ? '<span class="yours-tag"><i class="fas fa-location-dot"></i> Looks like your system</span>' : ""}
+          <div class="card-header-row">
+            <div class="file-info">
+              <div class="file-icon" style="background: ${icon.bg}; color: ${icon.color};">
+                <i class="${icon.icon}"></i>
+              </div>
+              <div class="file-name-section">
+                <div class="file-type">${esc(title)}</div>
+                <div class="file-arch">${esc(archLabel(pkg.os, pkg.arch))} • ${esc(extName)}</div>
+              </div>
+            </div>
+            <div class="type-section">
+              <div class="type-badge ${esc(pkg.type)}" title="${esc(typeInfo.name)}: ${esc(typeInfo.desc)}">
+                <i class="${typeInfo.icon}"></i>
+              </div>
+              <div class="file-size">${formatSizeUnits(data.size)}</div>
+            </div>
+          </div>
+          ${featured ? `<div class="card-hint">${esc(featured.hint)}</div>` : `<div class="filename">${esc(data.filename)}</div>`}
+          ${pkg.type === "agent" ? `<div class="enterprise-note"><i class="fas fa-crown"></i> ${ENTERPRISE_TEXT}</div>` : ""}
+          <div class="card-actions">
+            <a href="${esc(data.url)}" class="btn btn-primary" download>
+              <i class="fas fa-download"></i> Download
+            </a>
+            <button class="btn btn-secondary" type="button" data-action="hashes" title="Show file hashes">
+              <i class="fas fa-hashtag"></i>${featured ? "" : " Hashes"}
+            </button>
+          </div>
+          <div class="hashes">
+            ${featured ? `<div class="filename" style="margin: 0 0 0.75rem">${esc(data.filename)}</div>` : ""}
+            <div class="hash-row">
+              <span class="hash-label">MD5:</span>
+              <span class="hash-value" data-copy="${esc(md5Hex)}" title="Click to copy">${esc(md5Hex)}</span>
+            </div>
+            <div class="hash-row">
+              <span class="hash-label">SHA256:</span>
+              <span class="hash-value" data-copy="${esc(sha256Hex)}" title="Click to copy">${esc(sha256Hex)}</span>
+            </div>
+          </div>
+        `;
+
+        return card;
+      }
+
+      function renderCommon() {
+        const section = document.getElementById("common-section");
+        const container = document.getElementById("common-container");
+        container.innerHTML = "";
+
+        for (const item of MOST_COMMON) {
+          const pkg = packages.find((p) => p.key === item.key);
+          if (pkg) container.appendChild(createCard(pkg, item));
+        }
+
+        section.hidden = container.children.length === 0;
+      }
+
+      function matchesFilters(pkg) {
+        if (currentOs !== "all" && pkg.os !== currentOs) return false;
+        if (currentArch !== "all" && pkg.arch !== currentArch) return false;
+        // NAS packages only come in one type, so the type filter is not
+        // applied when one of the NAS platforms is selected.
+        if (
+          currentType !== "all" &&
+          pkg.type !== currentType &&
+          !isNas(currentOs)
+        )
+          return false;
+        if (
+          currentOs === "linux" &&
+          currentFormat !== "all" &&
+          pkg.ext !== currentFormat
+        )
+          return false;
+        return true;
+      }
+
+      function renderDownloads() {
+        const container = document.getElementById("downloads-container");
+        container.innerHTML = "";
+
+        const visible = packages.filter(matchesFilters);
+
+        for (const os of Object.keys(PLATFORMS)) {
+          const group = visible.filter((p) => p.os === os);
+          if (group.length === 0) continue;
+
+          if (currentOs === "all") {
+            const head = document.createElement("h3");
+            head.className = "group-head";
+            head.innerHTML = `<i class="${PLATFORMS[os].icon}"></i> ${PLATFORMS[os].name} <span class="count">${group.length} package${group.length === 1 ? "" : "s"}</span>`;
+            container.appendChild(head);
+          }
+
+          const grid = document.createElement("div");
+          grid.className = "downloads-grid";
+          group.forEach((pkg) => grid.appendChild(createCard(pkg)));
+          container.appendChild(grid);
+        }
+
+        document.getElementById("empty-state").hidden = visible.length > 0;
+      }
+
+      function setActive(selector, attr, value) {
+        document.querySelectorAll(selector).forEach((el) => {
+          el.classList.toggle("active", el.dataset[attr] === value);
+          el.setAttribute("aria-pressed", el.dataset[attr] === value);
+        });
+      }
+
+      function updateFilterUi() {
+        setActive("[data-os]", "os", currentOs);
+        setActive("[data-type]", "type", currentType);
+        setActive("[data-arch]", "arch", currentArch);
+        setActive("[data-format]", "format", currentFormat);
+
+        const nas = isNas(currentOs);
+        document.getElementById("type-filter").hidden = nas;
+        document.getElementById("nas-note").hidden = !nas;
+        if (nas) {
+          document.getElementById("nas-note-text").textContent =
+            NAS_NOTES[currentOs];
+        }
+        document.getElementById("format-row").hidden = currentOs !== "linux";
+      }
+
+      // Hide filter options that have no packages in this release
+      function pruneFilterOptions() {
+        const has = (fn) => packages.some(fn);
+
+        document.querySelectorAll("[data-os]").forEach((el) => {
+          const os = el.dataset.os;
+          el.hidden = os !== "all" && !has((p) => p.os === os);
+        });
+        document.querySelectorAll("[data-arch]").forEach((el) => {
+          const arch = el.dataset.arch;
+          el.hidden = arch !== "all" && !has((p) => p.arch === arch);
+        });
+        document.querySelectorAll("[data-format]").forEach((el) => {
+          const format = el.dataset.format;
+          el.hidden =
+            format !== "all" &&
+            !has((p) => p.os === "linux" && p.ext === format);
+        });
+      }
+
+      function applyFilters() {
+        updateFilterUi();
+        renderDownloads();
+      }
+
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest(
+          "[data-os], [data-type], [data-arch], [data-format], [data-action], [data-copy]",
+        );
+        if (!target) return;
+
+        if (target.dataset.os) {
+          currentOs = target.dataset.os;
+          if (currentOs !== "linux") currentFormat = "all";
+          applyFilters();
+        } else if (target.dataset.type) {
+          // Clicking the selected type again clears the filter
+          const type = target.dataset.type;
+          currentType = type === currentType ? "all" : type;
+          applyFilters();
+        } else if (target.dataset.arch) {
+          currentArch = target.dataset.arch;
+          applyFilters();
+        } else if (target.dataset.format) {
+          currentFormat = target.dataset.format;
+          applyFilters();
+        } else if (target.dataset.action === "hashes") {
+          target
+            .closest(".download-card")
+            .querySelector(".hashes")
+            .classList.toggle("visible");
+        } else if (target.dataset.copy) {
+          navigator.clipboard
+            .writeText(target.dataset.copy)
+            .then(() => showToast("Hash copied to clipboard!"));
+        }
+      });
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-message").textContent = message;
+        toast.classList.add("visible");
+        setTimeout(() => toast.classList.remove("visible"), 2000);
+      }
+
+      // URL handling
+      function isLocal() {
+        return (
+          window.location.protocol === "file:" ||
+          ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
+        );
+      }
+
+      function hasChannelParam() {
+        return new URL(window.location.href).searchParams.has("channel");
+      }
+
+      function getVersionFromUrl() {
+        const version = new URL(window.location.href).searchParams.get(
+          "version",
+        );
+        return version == null ? "latest" : version;
+      }
+
+      function getReleaseChannelFromUrl() {
+        const url = new URL(window.location.href);
+        let channel = url.searchParams.get("channel");
+        if (channel == null) {
+          const pathfragments = url.pathname.split("/");
+          channel = pathfragments.pop();
+          if (channel.endsWith(".html") || channel === "") {
+            channel = pathfragments.pop();
+          }
+        }
+        switch (channel) {
+          case "stable":
+          case "beta":
+          case "canary":
+          case "experimental":
+          case "debug":
+            return channel;
+          default:
+            return "stable";
+        }
+      }
+
+      function getContentUrl() {
+        const channel = getReleaseChannelFromUrl();
+        const version = getVersionFromUrl();
+        const path =
+          version === "latest"
+            ? `/${channel}/latest-v2.json`
+            : `/${channel}/latest-v2-${encodeURIComponent(version)}.json`;
+
+        if (isLocal()) {
+          // Local testing: the bundled sample file, unless a channel is
+          // explicitly requested, in which case the live data is used.
+          return hasChannelParam() ? UPDATES_ORIGIN + path : "./latest-v2.json";
+        }
+        return path;
+      }
+
+      // Link to the listing for another channel. Uses the same addressing
+      // style as the current page: ?channel= if that is in use, otherwise the
+      // /<channel>/ folder.
+      function getChannelHref(channel) {
+        if (isLocal() || hasChannelParam()) {
+          return `${window.location.pathname}?channel=${channel}`;
+        }
+        return `/${channel}/`;
+      }
+
+      function setReleaseChannelFromUrl() {
+        const channel = getReleaseChannelFromUrl();
+        const version = getVersionFromUrl();
+        const shown = version === "latest" ? channel : version;
+
+        document.getElementById("channel-display").textContent = channel;
+        document.getElementById("title-el").innerHTML =
+          `Download Duplicati <span>${esc(shown)}</span>`;
+        document.title = `Duplicati ${shown} downloads`;
+      }
+
+      function setVersionInfo() {
+        const first = Object.values(installersData)[0];
+        if (!first) return;
+        const info = parseFilename(
+          first.filename || first.url.split("/").pop(),
+        );
+        if (!info) return;
+
+        document.getElementById("version-display").textContent =
+          `v${info.version} · ${info.date}`;
+        document.getElementById("docker-link").href =
+          `https://hub.docker.com/r/duplicati/duplicati/tags?name=${info.version}`;
+      }
+
+      // Other versions: the release channels other than the one being viewed
+      function renderChannels() {
+        const current = getReleaseChannelFromUrl();
+        const viewingLatest = getVersionFromUrl() === "latest";
+        const container = document.getElementById("channels-container");
+        container.innerHTML = "";
+
+        const currentInfo = CHANNELS[current];
+        document.getElementById("channels-intro").innerHTML =
+          `You are viewing the <strong style="text-transform: capitalize">${esc(current)}</strong> channel.` +
+          (currentInfo ? ` ${esc(currentInfo.desc)}` : "") +
+          " Duplicati is also published on these channels:";
+
+        // When viewing a specific older version, offer the way back to latest
+        const others = Object.keys(CHANNELS).filter(
+          (c) => c !== current || !viewingLatest,
+        );
+
+        for (const channel of others) {
+          const info = CHANNELS[channel];
+          const card = document.createElement("a");
+          card.className = "channel-card";
+          card.href = getChannelHref(channel);
+          card.innerHTML = `
+            <span class="channel-card-head">
+              <i class="${info.icon}"></i>
+              ${channel}${channel === current ? " (latest)" : ""}
+              <i class="fas fa-arrow-right go"></i>
+            </span>
+            <span class="channel-card-desc">${esc(info.desc)}</span>
+            <span class="channel-card-version" data-channel-version="${channel}"></span>
+          `;
+          container.appendChild(card);
+          loadChannelVersion(channel, card);
+        }
+      }
+
+      // Best effort: show the latest version number of each other channel
+      async function loadChannelVersion(channel, card) {
+        try {
+          const base = isLocal() ? UPDATES_ORIGIN : "";
+          const response = await fetch(`${base}/${channel}/latest-v2.json`);
+          if (!response.ok) return;
+          const first = Object.values(await response.json())[0];
+          const info = first && parseFilename(first.filename || first.url);
+          if (!info) return;
+          card.querySelector("[data-channel-version]").innerHTML =
+            `<strong>v${esc(info.version)}</strong> · ${esc(info.date)}`;
+        } catch (e) {
+          // The version line is optional
+        }
+      }
+
+      async function loadData() {
+        setReleaseChannelFromUrl();
+        renderChannels();
+
+        try {
+          const response = await fetch(getContentUrl());
+          if (!response.ok) throw new Error("Failed to load");
+
+          installersData = await response.json();
+          packages = Object.entries(installersData).map(([key, data]) => ({
+            key,
+            data,
+            ...parseKey(key),
+          }));
+
+          setVersionInfo();
+          pruneFilterOptions();
+          renderCommon();
+          applyFilters();
+        } catch (error) {
+          console.error("Error loading data:", error);
+          document.getElementById("version-display").textContent =
+            "Unavailable";
+          document.getElementById("downloads-container").innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-exclamation-circle"></i>
+              <p>Failed to load release data. Please try again later.</p>
+            </div>
+          `;
+        }
+      }
+
+      // Theme handling
+      function getSystemTheme() {
+        return window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      function getStoredTheme() {
+        try {
+          return localStorage.getItem("theme");
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setTheme(theme, persist) {
+        const dark = theme === "dark";
+        if (dark) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        document.getElementById("theme-icon").className = dark
+          ? "fas fa-sun"
+          : "fas fa-moon";
+        document.getElementById("theme-text").textContent = dark
+          ? "Light"
+          : "Dark";
+        if (persist) {
+          try {
+            localStorage.setItem("theme", theme);
+          } catch (e) {
+            // Storage unavailable; the choice lasts for this page view
+          }
+        }
+      }
+
+      function initTheme() {
+        setTheme(getStoredTheme() || getSystemTheme(), false);
+
+        document.getElementById("theme-toggle").addEventListener("click", () => {
+          const dark =
+            document.documentElement.getAttribute("data-theme") === "dark";
+          setTheme(dark ? "light" : "dark", true);
+        });
+
+        if (window.matchMedia) {
+          window
+            .matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", (e) => {
+              if (!getStoredTheme()) setTheme(e.matches ? "dark" : "light", false);
+            });
+        }
+      }
+
+      initTheme();
+      loadData();
+    </script>
+  </body>
+</html>
