@@ -1321,13 +1321,26 @@
         }
       }
 
+      // Key prefixes that name a platform differently. macOS packages are
+      // published as "macos-", and as "osx-" in older releases.
+      const OS_ALIASES = { win: "windows", macos: "osx" };
+      const LEGACY_MACOS_PREFIX = "osx-";
+      const MACOS_PREFIX = "macos-";
+
+      // The key with the legacy macOS prefix, so both prefixes compare equal
+      function canonicalKey(key) {
+        return key.startsWith(MACOS_PREFIX)
+          ? LEGACY_MACOS_PREFIX + key.substring(MACOS_PREFIX.length)
+          : key;
+      }
+
       function parseKey(key) {
         // Format: os-arch-type.ext
         const dot = key.lastIndexOf(".");
         const ext = key.substring(dot + 1).toLowerCase();
         const parts = key.substring(0, dot).split("-");
 
-        const rawOs = parts[0] === "win" ? "windows" : parts[0];
+        const rawOs = OS_ALIASES[parts[0]] || parts[0];
         const arch = parts[1] || "x64";
         const type = ["gui", "cli", "agent"].includes(parts[2])
           ? parts[2]
@@ -1450,7 +1463,9 @@
         container.innerHTML = "";
 
         for (const item of MOST_COMMON) {
-          const pkg = packages.find((p) => p.key === item.key);
+          const pkg = packages.find(
+            (p) => canonicalKey(p.key) === item.key,
+          );
           if (pkg) container.appendChild(createCard(pkg, item));
         }
 
